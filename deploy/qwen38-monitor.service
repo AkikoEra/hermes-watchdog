@@ -1,0 +1,12 @@
+[Unit]
+Description=LLM Monitor for qwen38
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=%h/scripts/llama-monitor.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target
