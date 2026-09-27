@@ -1,0 +1,19 @@
+[Unit]
+Description=Responses API -> Chat Completions proxy for Codex (llama-server :24548 -> :24551)
+Documentation=file://%h/scripts/responses-proxy.py
+# 后端起来之后再起代理。用 Wants 而非 Requires：llama-server 挂掉不应该阻止代理启动，
+# 代理自己会一直监听，后端回来就能服务。
+After=llama-server.service
+Wants=llama-server.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h
+# 需要一个带 requests 的解释器。这里借用 Hermes 自带的 venv；
+# 用系统 python3 也可以，前提是它装了 requests（见 README 依赖）。
+ExecStart=%h/.hermes/hermes-agent/venv/bin/python %h/scripts/responses-proxy.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target
